@@ -1,0 +1,541 @@
+:root {
+    /* Nature Theme (Green/Fresh) */
+    --primary-color: #2E7D32;
+    /* Forest Green */
+    --primary-light: #81C784;
+    --primary-dark: #1B5E20;
+    --accent-color: #8BC34A;
+    /* Lime Green */
+    --accent-glow: rgba(139, 195, 74, 0.4);
+
+    --bg-color: #F1F8E9;
+    /* Very light green/mint */
+    --surface-color: #FFFFFF;
+    --text-main: #1B5E20;
+    /* Very dark green */
+    --text-muted: #558B2F;
+
+    --success-color: #2E7D32;
+    --error-color: #C62828;
+
+    --font-main: 'Zen Maru Gothic', sans-serif;
+
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(46 125 50 / 0.1), 0 2px 4px -2px rgb(46 125 50 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(46 125 50 / 0.1), 0 4px 6px -4px rgb(46 125 50 / 0.1);
+
+    --radius-md: 0.75rem;
+    --radius-lg: 1rem;
+    --radius-xl: 1.5rem;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+#app {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.app-header {
+    background-color: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(12px);
+    padding: 1rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    justify-content: center;
+    border-bottom: 1px solid rgba(46, 125, 50, 0.1);
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.logo span {
+    color: var(--primary-color);
+}
+
+#main-content {
+    flex: 1;
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+}
+
+button {
+    cursor: pointer;
+    font-family: inherit;
+    border: none;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    color: white;
+    padding: 1rem 2rem;
+    border-radius: var(--radius-lg);
+    font-weight: 700;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 6px var(--primary-light);
+    /* Fixed shadow color var */
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px var(--primary-light);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+footer {
+    text-align: center;
+    padding: 2rem;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-top: auto;
+}
+
+/* Typography & Components */
+.section-title {
+    font-size: 1.5rem;
+    color: var(--text-main);
+    margin-bottom: 2rem;
+    text-align: center;
+    position: relative;
+    display: inline-block;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: var(--primary-color);
+    border-radius: 2px;
+    margin: 8px auto 0;
+}
+
+
+/* Grade Selection View */
+.view-grade {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.grade-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    width: 100%;
+    max-width: 800px;
+    margin-bottom: 2rem;
+}
+
+.grade-card {
+    background: var(--surface-color);
+    border-radius: var(--radius-xl);
+    padding: 3rem 2rem;
+    text-align: center;
+    box-shadow: var(--shadow-md);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 200px;
+}
+
+.grade-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--primary-light);
+}
+
+.grade-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+}
+
+.grade-name {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+/* Category View */
+.view-category {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    /* Wider cards for unit names */
+    gap: 1.5rem;
+    width: 100%;
+    max-width: 700px;
+    margin-bottom: 2rem;
+}
+
+.category-card {
+    background: var(--surface-color);
+    border-radius: var(--radius-xl);
+    padding: 1.5rem;
+    text-align: center;
+    box-shadow: var(--shadow-md);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--primary-light);
+}
+
+.category-icon {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+}
+
+.category-name {
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 0.25rem;
+}
+
+.category-meta {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--text-muted);
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+}
+
+.btn-secondary:hover {
+    color: var(--text-main);
+    text-decoration: underline;
+}
+
+/* Quiz View */
+.view-quiz {
+    width: 100%;
+    max-width: 600px;
+}
+
+.quiz-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+    color: var(--text-muted);
+    font-weight: 700;
+}
+
+.quiz-progress {
+    color: var(--primary-color);
+}
+
+.quiz-card {
+    background: var(--surface-color);
+    border-radius: var(--radius-xl);
+    padding: 2rem;
+    box-shadow: var(--shadow-lg);
+    margin-bottom: 2rem;
+}
+
+.question-text {
+    font-size: 1.25rem;
+    margin-bottom: 2rem;
+    line-height: 1.6;
+}
+
+.options-grid {
+    display: grid;
+    gap: 1rem;
+}
+
+.option-btn {
+    width: 100%;
+    padding: 1rem;
+    text-align: left;
+    background: var(--bg-color);
+    border: 2px solid transparent;
+    border-radius: var(--radius-lg);
+    font-size: 1rem;
+    color: var(--text-main);
+}
+
+.option-btn:hover:not(:disabled) {
+    background: white;
+    border-color: var(--primary-light);
+    transform: translateX(5px);
+}
+
+.option-btn.correct {
+    background: #E8F5E9;
+    border-color: var(--success-color);
+    color: #1B5E20;
+}
+
+.option-btn.incorrect {
+    background: #FFEBEE;
+    border-color: var(--error-color);
+    color: #B71C1C;
+}
+
+/* Feedback Area */
+.feedback-area {
+    background: var(--surface-color);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-md);
+    animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.feedback-area.hidden {
+    display: none;
+}
+
+.feedback-area.is-correct h4 {
+    color: var(--success-color);
+}
+
+.feedback-area.is-incorrect h4 {
+    color: var(--error-color);
+}
+
+#feedback-title {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+}
+
+#feedback-expl {
+    margin-bottom: 1.5rem;
+    color: var(--text-muted);
+}
+
+/* Result View */
+.view-result {
+    text-align: center;
+    width: 100%;
+}
+
+.result-card {
+    background: var(--surface-color);
+    padding: 3rem 2rem;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.score-display {
+    font-size: 4rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin: 1.5rem 0;
+}
+
+.score-total {
+    font-size: 1.5rem;
+    color: var(--text-muted);
+}
+
+.result-message {
+    font-size: 1.25rem;
+    margin-bottom: 2rem;
+    color: var(--text-main);
+}
+
+.result-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* Feedback Overlay Animation */
+.feedback-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 0;
+    transition: opacity 0.2s ease-out;
+}
+
+.feedback-mark {
+    font-size: 12rem;
+    font-weight: 700;
+    transform: scale(0.5);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.feedback-overlay.show {
+    opacity: 1;
+}
+
+.feedback-overlay.show .feedback-mark {
+    transform: scale(1);
+}
+
+.feedback-overlay.correct .feedback-mark {
+    color: var(--success-color);
+}
+
+.feedback-overlay.correct {
+    background: radial-gradient(circle, rgba(232, 245, 233, 0.8) 0%, rgba(255, 255, 255, 0) 70%);
+}
+
+.feedback-overlay.incorrect .feedback-mark {
+    color: var(--error-color);
+}
+
+.feedback-overlay.incorrect {
+    background: radial-gradient(circle, rgba(255, 235, 238, 0.8) 0%, rgba(255, 255, 255, 0) 70%);
+}
+
+/* Category Best Score */
+.category-best {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--primary-dark);
+    font-weight: bold;
+    background: #FFF;
+    padding: 0.2rem 0.8rem;
+    border-radius: 1rem;
+    border: 2px solid var(--accent-color);
+    display: inline-block;
+}
+
+/* Ranking Section in Result */
+.ranking-container {
+    margin: 2rem 0;
+    text-align: left;
+    background: var(--bg-color);
+    padding: 1.5rem;
+    border-radius: var(--radius-lg);
+}
+
+.ranking-container h3 {
+    text-align: center;
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    color: var(--primary-dark);
+    border-bottom: 2px dashed rgba(0, 0, 0, 0.1);
+    padding-bottom: 0.5rem;
+}
+
+.ranking-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.rank-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.rank-item.gold {
+    background: linear-gradient(to right, #FFF9C4, #FFF);
+    border: 2px solid #FBC02D;
+    font-weight: bold;
+    color: #F57F17;
+}
+
+.rank-num {
+    font-weight: bold;
+    width: 3rem;
+}
+
+.rank-score {
+    flex: 1;
+    text-align: center;
+    font-weight: bold;
+}
+
+.rank-date {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    min-width: 80px;
+    text-align: right;
+}
